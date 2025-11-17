@@ -1,0 +1,166 @@
+{
+  "entities": [
+    {
+      "name": "Supplier",
+      "created_at": false,
+      "updated_at": false,
+      "fields": [
+        {
+          "name": "supplier_id",
+          "type": "serial",
+          "nullable": false,
+          "isIndex": true
+        },
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "contact_person",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "phone_number",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "Warehouse",
+      "created_at": false,
+      "updated_at": false,
+      "fields": [
+        {
+          "name": "warehouse_id",
+          "type": "serial",
+          "nullable": false,
+          "isIndex": true
+        },
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "Stock",
+      "created_at": false,
+      "updated_at": false,
+      "fields": [
+        {
+          "name": "stock_id",
+          "type": "serial",
+          "nullable": false,
+          "isIndex": true
+        },
+        {
+          "name": "item_name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "unit_price",
+          "type": "money",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "item_name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "WarehouseStock",
+      "created_at": false,
+      "updated_at": false,
+      "fields": [
+        {
+          "name": "warehouse_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "stock_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "stock_level",
+          "type": "integer",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "warehouse_id",
+            "stock_id"
+          ],
+          "unique": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Supplier",
+      "to": "Stock",
+      "type": "OneToMany"
+    },
+    {
+      "from": "Warehouse",
+      "to": "WarehouseStock",
+      "type": "OneToOne"
+    },
+    {
+      "from": "Stock",
+      "to": "WarehouseStock",
+      "type": "ManyToMany"
+    }
+  ],
+  "_removedEntities": []
+}
